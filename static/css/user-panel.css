@@ -1,0 +1,67 @@
+body {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.profile-container {
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+}
+
+.profile-container h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.profile-container p {
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.profile-card {
+    background: white;
+    color: black;
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+form p {
+    margin-bottom: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: #fcb69f;
+}
+
+button {
+    width: 100%;
+    background: #fcb69f;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #f78a6d;
+}
+

@@ -1,0 +1,27 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}
+    Add Task | Todo List
+{% endblock %}
+
+{% block content %}
+    <div class="form-container">
+        <h1>📝 Create a New Task</h1>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="{{ task_form.title.id_for_label }}">{{ task_form.title.label }}</label>
+                {{ task_form.title }}
+            </div>
+            <div class="form-group">
+                <label for="{{ task_form.description.id_for_label }}">{{ task_form.description.label }}</label>
+                {{ task_form.description }}
+            </div>
+            <div class="form-check">
+                {{ task_form.completed }}
+                <label for="{{ task_form.completed.id_for_label }}">{{ task_form.completed.label }}</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Task</button>
+        </form>
+    </div>
+{% endblock %}

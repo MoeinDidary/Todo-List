@@ -1,0 +1,37 @@
+{% extends 'shared/base.html' %}
+
+{% block title %}
+    Task List
+{% endblock %}
+
+{% block content %}
+    <div class="task-list-container">
+        <h1>📋 Your Tasks</h1>
+
+        {% if tasks %}
+            <ul class="task-list">
+                {% for task in tasks %}
+                    <li class="task-item">
+                        <div class="task-checkbox">
+                            <input type="checkbox" {% if task.completed %}checked{% endif %} disabled>
+                        </div>
+
+                        <div class="task-content">
+                            <span class="task-title {% if task.completed %}completed{% endif %}">{{ task.title }}</span>
+                            {% if task.description %}
+                                <p class="task-description">{{ task.description }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="task-edit">
+                            <a href="{% url 'edit_task' task.pk %}" class="edit-btn">Edit</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No tasks found. <a href="{% url 'add_task' %}">Add your first task</a>!</p>
+        {% endif %}
+    </div>
+
+{% endblock %}
